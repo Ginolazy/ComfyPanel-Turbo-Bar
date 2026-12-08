@@ -16,6 +16,7 @@ if [ -f "$README_FILE" ]; then
         hdiutil convert "$dmg_file" -format UDRW -o "$rw_dmg" -quiet
         hdiutil attach "$rw_dmg" -mountpoint "$mnt_dir" -nobrowse -quiet
         cp "$README_FILE" "$mnt_dir/"
+        chmod 644 "$mnt_dir/README_macOS.txt"
         hdiutil detach "$mnt_dir" -quiet
         rm -f "$dmg_file"
         hdiutil convert "$rw_dmg" -format UDZO -o "$dmg_file" -quiet
