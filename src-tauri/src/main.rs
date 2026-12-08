@@ -53,6 +53,8 @@ fn is_allowed_proxy_host(url_str: &str) -> bool {
         || host.ends_with(".runninghub.cn")
         || host == "runninghub.ai"
         || host.ends_with(".runninghub.ai")
+        || host == "bizyair.ai"
+        || host.ends_with(".bizyair.ai")
 }
 
 async fn handle_proxy_request(client: &reqwest::Client, body_bytes: &[u8]) -> (u16, String, String) {
@@ -320,8 +322,8 @@ Connection: close\r\n\r\n";
                     return;
                 }
 
-                // HTTP Proxy: /comfypanel/runninghub/proxy or /proxy
-                if method == "POST" && (path == "/comfypanel/runninghub/proxy" || path == "/proxy") {
+                // HTTP Proxy: /comfypanel/proxy or /proxy
+                if method == "POST" && (path == "/comfypanel/proxy" || path == "/proxy") {
                     let body_slice = &buf[h_end..h_end + content_length];
                     let (status, content_type, res_text) = handle_proxy_request(&client, body_slice).await;
 
@@ -619,15 +621,22 @@ fn main() {
 
             let turbo_active_tray = Arc::clone(&turbo_active);
 
-            // Menu bar tray icon — Show/Hide Turbo Bar + Quit
+            // Menu bar tray icon — Version + Show/Hide Turbo Bar + Quit
+            let version_item = MenuItem::with_id(
+                app,
+                "version",
+                format!("Version {}", app.package_info().version),
+                false,
+                None::<&str>,
+            )?;
             let toggle = MenuItem::with_id(app, "toggle", "Show / Hide Turbo Bar", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit ComfyPanel Turbo Bar", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&toggle, &quit])?;
+            let menu = Menu::with_items(app, &[&version_item, &toggle, &quit])?;
             TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
                 .icon_as_template(true)
                 .menu(&menu)
-                .show_menu_on_left_click(false)
+                .show_menu_on_left_click(true)
                 .on_menu_event(move |app, event| {
                     match event.id().as_ref() {
                         "toggle" => {

@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.2] — 2026-12-08
+
+• Tray Menu & macOS DMG Improvements: Enabled left-click to open the menu bar tray menu, added a version display item, and bundled `README_macOS.txt` into macOS DMG releases.
+
+• 托盘菜单与 macOS 安装包优化：支持左键点击打开菜单栏托盘菜单，新增版本号显示，并在 macOS DMG 安装包中附带 `README_macOS.txt`。
+
 ## [2.1.1] — 2026-11-09
 
 • Security Hardening: Added strict target verification for the local proxy service, ensuring network requests are safely restricted to official service endpoints.
